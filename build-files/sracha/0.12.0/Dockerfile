@@ -30,8 +30,9 @@ WORKDIR /data
 
 FROM app AS test
 
-RUN sracha info SRR41962175 &&\
-    sracha get SRR41962175
+RUN sracha info SRR41962175
+    
+RUN sracha get SRR41962175
 
 
 
