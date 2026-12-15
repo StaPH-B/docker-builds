@@ -1,6 +1,6 @@
 FROM mambaorg/micromamba:2.10.0-ubuntu22.04 AS app
 
-ARG HICEXPLORER_VER="3.7.6"
+ARG HICEXPLORER_VER="4.0.0"
 
 USER root
 WORKDIR /
@@ -16,7 +16,7 @@ LABEL license="https://github.com/deeptools/HiCExplorer/blob/master/LICENSE"
 LABEL maintainer="Weifan Lv"
 LABEL maintainer.email="lvweifan@pku.edu.cn"
 
-RUN micromamba install --name base -c conda-forge -c bioconda hicexplorer=${HICEXPLORER_VER} && \
+RUN micromamba install --name base -c conda-forge -c bioconda hicexplorer=${HICEXPLORER_VER} python=3.11 && \
   micromamba clean -a -f -y && \
   mkdir /data
 
