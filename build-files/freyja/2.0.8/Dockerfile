@@ -37,7 +37,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     apt-get autoclean && rm -rf /var/lib/apt/lists/*
 
 RUN micromamba create -n freyja-env -c conda-forge -c bioconda \
-    freyja=${FREYJA_SOFTWARE_VERSION} && \
+    freyja=${FREYJA_SOFTWARE_VERSION} python=3.11 && \
     micromamba clean -a -y -f && \
     mkdir /data
 
