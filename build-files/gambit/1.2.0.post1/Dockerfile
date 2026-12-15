@@ -13,7 +13,7 @@ ARG GAMBIT_SRC_URL
 COPY --chown=$MAMBA_USER:$MAMBA_USER builder_env.yaml /tmp/builder_env.yaml
 
 RUN micromamba install -y -n base -f /tmp/builder_env.yaml && \
-    micromamba clean --all --yes --force-pkgs-dirs
+    micromamba clean -a -y -f
     
 ARG MAMBA_DOCKERFILE_ACTIVATE=1
 USER root
@@ -49,7 +49,7 @@ ENV PATH="/opt/conda/bin:${PATH}"
 COPY --chown=$MAMBA_USER:$MAMBA_USER env.yaml /tmp/env.yaml
 
 RUN micromamba install -y -n base -f /tmp/env.yaml && \
-    micromamba clean --all --yes --force-pkgs-dirs
+    micromamba clean -a -y -f
     
 ARG MAMBA_DOCKERFILE_ACTIVATE=1
 
