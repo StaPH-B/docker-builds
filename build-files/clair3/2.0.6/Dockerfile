@@ -1,4 +1,4 @@
-ARG CLAIR3_VER="2.0.5"
+ARG CLAIR3_VER="2.0.6"
 
 # Builder Stage
 # Credit to https://github.com/HKU-BAL/Clair3/blob/main/Dockerfile for reference code
@@ -55,7 +55,7 @@ RUN pip install --no-cache-dir uv && \
       torchmetrics
 
 # Get Clair3 Source code and extract
-RUN wget -q https://github.com/HKU-BAL/Clair3/archive/refs/tags/v${CLAIR3_VER}.tar.gz && \
+RUN wget --progress=dot:giga https://github.com/HKU-BAL/Clair3/archive/refs/tags/v${CLAIR3_VER}.tar.gz && \
     tar -xzf v${CLAIR3_VER}.tar.gz && \
     cp -a Clair3-${CLAIR3_VER}/. /opt/bin/ && \
     rm -rf v${CLAIR3_VER}.tar.gz Clair3-${CLAIR3_VER}
@@ -68,7 +68,7 @@ RUN make PREFIX=${CONDA_PREFIX} PYTHON=${CONDA_PREFIX}/bin/python && \
     rm -rf /opt/bin/samtools-* /opt/bin/longphase-*
 
 # Download required pypy3 tools
-RUN wget -q https://downloads.python.org/pypy/pypy3.11-v7.3.20-linux64.tar.bz2 && \
+RUN wget --progress=dot:giga https://downloads.python.org/pypy/pypy3.11-v7.3.20-linux64.tar.bz2 && \
     tar -xjf pypy3.11-v7.3.20-linux64.tar.bz2 && \
     rm pypy3.11-v7.3.20-linux64.tar.bz2 && \
     ln -sf /opt/bin/pypy3.11-v7.3.20-linux64/bin/pypy3 ${CONDA_PREFIX}/bin/pypy3 && \
@@ -81,7 +81,7 @@ ARG CLAIR3_MODELS_URL=https://www.bio8.cs.hku.hk/clair3/clair3_models_pytorch/
 RUN set -eux; \
     mkdir -p /opt/models /tmp/clair3-models; \
     base_url="${CLAIR3_MODELS_URL%/}"; \
-    wget -r -np -nH --cut-dirs=2 -R "index.html*" -P /tmp/clair3-models "${base_url}/"; \
+    wget --progress=dot:giga -r -np -nH --cut-dirs=2 -R "index.html*" -P /tmp/clair3-models "${base_url}/"; \
     if [ -d /tmp/clair3-models/clair3_models_pytorch ]; then \
         cp -a /tmp/clair3-models/clair3_models_pytorch/. /opt/models/; \
     else \
@@ -179,10 +179,10 @@ WORKDIR /test
 RUN mkdir -p /test/input /test/output && \
     USER_AGENT="Mozilla/5.0 (X11; Linux x86_64)" && \
     echo "Downloading demo dataset..." && \
-    wget -U "${USER_AGENT}" http://www.bio8.cs.hku.hk/clair3/demo/quick_demo/ont/GRCh38_no_alt_chr20.fa -O /test/input/ref.fa && \
-    wget -U "${USER_AGENT}" http://www.bio8.cs.hku.hk/clair3/demo/quick_demo/ont/GRCh38_no_alt_chr20.fa.fai -O /test/input/ref.fa.fai && \
-    wget -U "${USER_AGENT}" http://www.bio8.cs.hku.hk/clair3/demo/quick_demo/ont/HG003_chr20_demo.bam -O /test/input/input.bam && \
-    wget -U "${USER_AGENT}" http://www.bio8.cs.hku.hk/clair3/demo/quick_demo/ont/HG003_chr20_demo.bam.bai -O /test/input/input.bam.bai && \
+    wget --progress=dot:giga -U "${USER_AGENT}" http://www.bio8.cs.hku.hk/clair3/demo/quick_demo/ont/GRCh38_no_alt_chr20.fa -O /test/input/ref.fa && \
+    wget --progress=dot:giga -U "${USER_AGENT}" http://www.bio8.cs.hku.hk/clair3/demo/quick_demo/ont/GRCh38_no_alt_chr20.fa.fai -O /test/input/ref.fa.fai && \
+    wget --progress=dot:giga -U "${USER_AGENT}" http://www.bio8.cs.hku.hk/clair3/demo/quick_demo/ont/HG003_chr20_demo.bam -O /test/input/input.bam && \
+    wget --progress=dot:giga -U "${USER_AGENT}" http://www.bio8.cs.hku.hk/clair3/demo/quick_demo/ont/HG003_chr20_demo.bam.bai -O /test/input/input.bam.bai && \
     echo -e "chr20\t100000\t300000" > /test/input/quick_demo.bed && \
     run_clair3.sh \
       --bam_fn=/test/input/input.bam \
