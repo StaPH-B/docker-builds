@@ -44,7 +44,7 @@ wheel           0.42.0
 </details>
 
 Basic information on how to use this tool:
-- executable: `longQC.py`, `longqc`, `LongQC`
+- executable: `longQC.py`
 - help: `-h`, `--help`
 - version: `-v`, `--version`
 - description: A tool for the data quality control of the PacBio and ONT long reads, and it has two functionalities: sample QC and platform QC.
