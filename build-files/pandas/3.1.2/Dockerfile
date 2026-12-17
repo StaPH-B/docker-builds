@@ -18,7 +18,7 @@ LABEL maintainer.email="eriny@utah.gov"
 # 'RUN' executes code during the build
 # Install dependencies via apt-get or yum if using a centos or fedora base
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 \
+    python-is-python3 \
     python3-pip && \
     apt-get autoclean && rm -rf /var/lib/apt/lists/*
 
