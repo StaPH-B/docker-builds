@@ -32,6 +32,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN wget --progress=dot:giga "https://github.com/MASPHL-Bioinformatics/Hepatypist/archive/refs/tags/v${HEPATYPIST_VER}.tar.gz" && \
     pip install --no-cache-dir --break-system-packages "v${HEPATYPIST_VER}.tar.gz" \
     snakemake==7.32.4 \
+    pulp==2.7.0 \
     pandas==2.2.3 \
     matplotlib==3.10.1 \
     seaborn==0.13.2 \
@@ -61,7 +62,7 @@ RUN hepatypist --help && \
     FastTree -expert > /dev/null || fasttree -expert > /dev/null
 
 RUN wget --progress=dot:giga "https://github.com/MASPHL-Bioinformatics/Hepatypist/archive/refs/tags/v${HEPATYPIST_VER}.tar.gz" && \
-tar -xvf v${HEPATYPIST_VER}.tar.gz
+    tar -xvf v${HEPATYPIST_VER}.tar.gz
 
 RUN hepatypist -q Hepatypist-${HEPATYPIST_VER}/tests/success_test.fasta -o Hepatypist-${HEPATYPIST_VER}/out_success -n 4 || { cat Hepatypist-${HEPATYPIST_VER}/out_success/log-*.log; exit 1; } && \
     python3 Hepatypist-${HEPATYPIST_VER}/tests/integration.py \
@@ -71,3 +72,5 @@ RUN hepatypist -q Hepatypist-${HEPATYPIST_VER}/tests/success_test.fasta -o Hepat
     python3 Hepatypist-${HEPATYPIST_VER}/tests/integration.py \
       --expected Hepatypist-${HEPATYPIST_VER}/tests/failure/results.tsv \
       --testdir Hepatypist-${HEPATYPIST_VER}/out_failure
+
+RUN pip list
