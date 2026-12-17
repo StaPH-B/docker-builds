@@ -79,13 +79,11 @@ FROM app AS test
 
 RUN kaptive --help && kaptive --version
 
-RUN echo "listing downloaded databases..." && kaptive db ls && whatever
-
 WORKDIR /test1
 
 # test with A. baumannii; testing both k and o locus
 RUN echo "downloading an A. baumannii genome & testing Kaptive..." && \
-    wget -q https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/016/486/705/GCA_016486705.1_PDT000751301.1/GCA_016486705.1_PDT000751301.1_genomic.fna.gz && \
+    wget --progress=dot:giga https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/016/486/705/GCA_016486705.1_PDT000751301.1/GCA_016486705.1_PDT000751301.1_genomic.fna.gz && \
     gzip -d GCA_016486705.1_PDT000751301.1_genomic.fna.gz && \
     kaptive type ab_k GCA_016486705.1_PDT000751301.1_genomic.fna -o abau_k.txt && head abau_k.txt && \
     kaptive type ab_o GCA_016486705.1_PDT000751301.1_genomic.fna -o abau_o.txt && head abau_o.txt
@@ -95,7 +93,7 @@ WORKDIR /test2
 # test with K. pneumoniae; testing both k and o locus
 RUN echo "downloading an K. pneumoniae genome & testing Kaptive..." && \
     mkdir -p assemblies && \
-    wget -P assemblies/ https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/022/268/055/GCA_022268055.1_PDT000434809.1/GCA_022268055.1_PDT000434809.1_genomic.fna.gz && \
+    wget --progress=dot:giga -P assemblies/ https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/022/268/055/GCA_022268055.1_PDT000434809.1/GCA_022268055.1_PDT000434809.1_genomic.fna.gz && \
     gzip -d assemblies/*.fna.gz && \
     kaptive type kpsc_k assemblies/*.fna -o kpneu_k.txt && \
     kaptive type kpsc_o assemblies/*.fna -o kpneu_o.txt && \
@@ -103,7 +101,7 @@ RUN echo "downloading an K. pneumoniae genome & testing Kaptive..." && \
 
 WORKDIR /test3
 # test with E. coli
-RUN wget -q https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/018/509/925/GCA_018509925.1_PDT001047072.1/GCA_018509925.1_PDT001047072.1_genomic.fna.gz && \
+RUN wget --progress=dot:giga https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/018/509/925/GCA_018509925.1_PDT001047072.1/GCA_018509925.1_PDT001047072.1_genomic.fna.gz && \
     gunzip GCA_018509925.1_PDT001047072.1_genomic.fna.gz && \
     kaptive type ecoli_kps GCA_018509925.1_PDT001047072.1_genomic.fna -o ecoli.txt && \
     head ecoli.txt
@@ -117,13 +115,14 @@ WORKDIR /test4
 # more info on 2nd test genome here: https://www.ncbi.nlm.nih.gov/data-hub/genome/GCF_001728135.1/
 # strain: CDC_K5009W
 RUN echo "downloading an 2 V. parahaemolyticus genomes & testing Kaptive..." && \
-    wget -q https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/558/495/GCF_001558495.2_ASM155849v2/GCF_001558495.2_ASM155849v2_genomic.fna.gz && \
-    wget -q https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/728/135/GCF_001728135.1_ASM172813v1/GCF_001728135.1_ASM172813v1_genomic.fna.gz && \
+    wget --progress=dot:giga https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/558/495/GCF_001558495.2_ASM155849v2/GCF_001558495.2_ASM155849v2_genomic.fna.gz && \
+    wget --progress=dot:giga https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/728/135/GCF_001728135.1_ASM172813v1/GCF_001728135.1_ASM172813v1_genomic.fna.gz && \
     gzip -d GCF_001558495.2_ASM155849v2_genomic.fna.gz && \
     gzip -d GCF_001728135.1_ASM172813v1_genomic.fna.gz && \
     kaptive type vpar_k *.fna -o Vparahaemolyticus_K.txt && \
     kaptive type vpar_o *.fna -o Vparahaemolyticus_O.txt && \
     head Vparahaemolyticus_K.txt Vparahaemolyticus_O.txt
 
-RUN pip list
-    
+RUN echo "listing downloaded databases..." && kaptive db ls
+
+RUN pip list   

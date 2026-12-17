@@ -14,12 +14,12 @@ Additional tools:
 Package    Version
 ---------- -------
 gb-io      0.4.0
-kaptive    3.3.2
+kaptive    3.4.0
 llvmlite   0.50.0
-numba      0.68.0
-numpy      2.5.4
+numba      0.68.1
+numpy      2.5.5
 pip        24.0
-rammappy   0.1.3
+rammappy   0.3.0
 setuptools 68.1.2
 wheel      0.42.0
 ```
@@ -33,15 +33,15 @@ There are few databases included in this docker image:
 
 ```
 $ kaptive db ls
-ab_k
-kosc_k
+ecoli_kps
+ab_o
+kpsc_k
 kpsc_o
 kosc_o
-kpsc_k
+ab_k
+kosc_k
 vpar_o
-ecoli_kps
 vpar_k
-ab_o
 
 ```
 Of note, `vpar_o` and `vpar_k`
