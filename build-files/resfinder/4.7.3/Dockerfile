@@ -1,27 +1,6 @@
 ARG RESFINDER_VER="4.7.3"
 
-ARG KMA_VER="1.6.4"
-
-## Builder ##
-FROM ubuntu:noble AS builder
-
-ARG KMA_VER
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-  gcc \
-  libz-dev \
-  make \
-  git \
-  wget \
-  ca-certifcates && \
-  rm -rf /var/lib/apt/lists/* && apt-get autoclean
-
-RUN wget --progress=dot:giga https://bitbucket.org/genomicepidemiology/kma/get/${KMA_VER}.tar.gz &&\
-  tar -C /kma --strip-components=1 -xvf ${KMA_VER}.tar.gz && \
-  rm -rf ${KMA_VER}.tar.gz && \
-  cd kma &&\
-  make &&\
-  mv kma kma_index kma_shm kma_update /usr/local/bin/
+FROM staphb/kma:1.6.4 AS kma
 
 FROM ubuntu:noble AS app
 
@@ -30,11 +9,11 @@ ARG RESFINDER_VER
 
 # Database may not be properly versioned, but using a version tag here (2024-08-06)
 # see here: https://bitbucket.org/genomicepidemiology/resfinder_db/downloads/?tab=tags
-ARG RESFINDER_DB_COMMIT_HASH="2.6.0"
+ARG RESFINDER_DB_COMMIT_HASH="2.7.0"
 
 # Database may not be properly versioned, but using a version tag here (2024-08-08)
 # see here: https://bitbucket.org/genomicepidemiology/pointfinder_db/downloads/?tab=tags
-ARG POINTFINDER_DB_COMMIT_HASH="4.1.1"
+ARG POINTFINDER_DB_COMMIT_HASH="4.2.0"
 
 # Database may not be properly versioned, but using a version tag here (2023-05-31)
 # see here: https://bitbucket.org/genomicepidemiology/disinfinder_db/downloads/?tab=tags
@@ -42,7 +21,7 @@ ARG DISINFINDER_DB_COMMIT_HASH="2.0.1"
 
 # LABEL instructions tag the image with metadata that might be important to the user
 # Optional, but highly recommended
-LABEL base.image="ubuntu:jammy"
+LABEL base.image="ubuntu:noble"
 LABEL dockerfile.version="1"
 LABEL software="resfinder"
 LABEL software.version=${RESFINDER_VER}
@@ -61,6 +40,7 @@ ARG DEBIAN_FRONTEND noninteractive
 # uses git at runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
   wget \
+  curl \
   ca-certificates \
   procps \
   ncbi-blast+ \
@@ -73,18 +53,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   git && \
   apt-get autoclean && rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder /usr/local/bin/* /usr/local/bin/
+COPY --from=kma /usr/local/bin/*    /usr/local/bin/
 
 # Install resfinder ()
 # It is no longer recommended to clone the ResFinder bitbucket repository unless you plan to do development work on ResFinder.
 # Instead we recommend installing ResFinder using pip...
 # https://bitbucket.org/genomicepidemiology/resfinder/src/master/ 2024-03-21
-RUN pip3 install --no-cache-dir resfinder==${RESFINDER_VER} && \
+RUN pip3 install --no-cache-dir --break-system-packages resfinder==${RESFINDER_VER} && \
   mkdir /data
 
 # resfinder database install
-RUN mkdir /resfinder_db && \
-  wget --progress=dot:giga https://git@bitbucket.org/genomicepidemiology/resfinder_db/get/${RESFINDER_DB_COMMIT_HASH}.tar.gz && \
+RUN mkdir -p /resfinder_db && \
+  curl -fSL -A "StaPH-B-docker-build/1.0 (resfinder_db-${RESFINDER_VER})" https://bitbucket.org/genomicepidemiology/resfinder_db/get/${RESFINDER_DB_COMMIT_HASH}.tar.gz -o ${RESFINDER_DB_COMMIT_HASH}.tar.gz && \
   tar -C /resfinder_db --strip-components=1 -xvf ${RESFINDER_DB_COMMIT_HASH}.tar.gz && \
   rm -rf ${RESFINDER_DB_COMMIT_HASH}.tar.gz && \
   cd /resfinder_db && \
@@ -92,7 +72,7 @@ RUN mkdir /resfinder_db && \
 
 # pointfinder database install
 RUN mkdir /pointfinder_db && \
-  wget --progress=dot:giga https://git@bitbucket.org/genomicepidemiology/pointfinder_db/get/${POINTFINDER_DB_COMMIT_HASH}.tar.gz && \
+  curl -fSL -A "StaPH-B-docker-build/1.0 (resfinder_db-${RESFINDER_VER})" https://bitbucket.org/genomicepidemiology/pointfinder_db/get/${POINTFINDER_DB_COMMIT_HASH}.tar.gz -o ${POINTFINDER_DB_COMMIT_HASH}.tar.gz && \
   tar -C /pointfinder_db --strip-components=1 -xvf ${POINTFINDER_DB_COMMIT_HASH}.tar.gz && \
   rm -rf ${POINTFINDER_DB_COMMIT_HASH}.tar.gz && \
   cd /pointfinder_db && \
@@ -100,7 +80,7 @@ RUN mkdir /pointfinder_db && \
 
 # disinfinder database install
 RUN mkdir /disinfinder_db && \
-  wget --progress=dot:giga https://git@bitbucket.org/genomicepidemiology/disinfinder_db/get/${DISINFINDER_DB_COMMIT_HASH}.tar.gz && \
+  curl -fSL -A "StaPH-B-docker-build/1.0 (resfinder_db-${RESFINDER_VER})" https://bitbucket.org/genomicepidemiology/disinfinder_db/get/${DISINFINDER_DB_COMMIT_HASH}.tar.gz -o ${DISINFINDER_DB_COMMIT_HASH}.tar.gz && \
   tar -C /disinfinder_db --strip-components=1 -xvf ${DISINFINDER_DB_COMMIT_HASH}.tar.gz && \
   rm -rf ${DISINFINDER_DB_COMMIT_HASH}.tar.gz && \
   cd /disinfinder_db && \
@@ -127,7 +107,7 @@ RUN python3 -m resfinder -h
 WORKDIR /test
 
 # getting test files
-RUN wget --progress=dot:giga https://git@bitbucket.org/genomicepidemiology/resfinder/get/${RESFINDER_VER}.tar.gz && \
+RUN curl -fSL -A "StaPH-B-docker-build/1.0 (resfinder_db-${RESFINDER_VER})" https://bitbucket.org/genomicepidemiology/resfinder/get/${RESFINDER_VER}.tar.gz -o ${RESFINDER_VER}.tar.gz && \
   tar -vxf ${RESFINDER_VER}.tar.gz && \
   mv genomicepi* resfinder
 
