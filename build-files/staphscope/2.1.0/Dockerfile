@@ -125,9 +125,8 @@ RUN staphscope -h && \
 
 RUN wget --progress=dot:giga https://github.com/bbeckley-hub/staphscope-typing-tool/archive/refs/tags/v${STAPHSCOPE_VER}.tar.gz && \
   tar -xvf v${STAPHSCOPE_VER}.tar.gz && \
-  staphscope -i staphscope-typing-tool/tests/test.fna -o results/ && \
+  staphscope -i staphscope-typing-tool-${STAPHSCOPE_VER}/tests/test.fna -o results/ && \
   head results/Staphscope_final_report/staphscope_comprehensive_report.tsv
-
 
 WORKDIR /test2
 
@@ -135,6 +134,5 @@ RUN wget --progress=dot:giga https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/01
   gunzip GCF_000013425.1_ASM1342v1_genomic.fna.gz && \
   staphscope -i GCF_000013425.1_ASM1342v1_genomic.fna -o results/ && \
   head results/Staphscope_final_report/staphscope_comprehensive_report.tsv
-
 
 RUN pip list
