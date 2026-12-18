@@ -79,7 +79,7 @@ wheel              0.42.0
 Basic information on how to use this tool:
 - executable: ecolityper
 - help: -h 
-- version: -v
+- version: N/A
 - description: |
 > A species-optimized computational pipeline for comprehensive genotyping and surveillance of Escherichia coli
 

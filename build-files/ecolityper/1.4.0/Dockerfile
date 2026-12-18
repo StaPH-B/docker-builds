@@ -99,7 +99,7 @@ WORKDIR /test
 
 # print help and version info; check dependencies (not all software has these options available)
 # Mostly this ensures the tool of choice is in path and is executable
-RUN ecolityper -h && ecolityper -v
+RUN ecolityper -h
 
 RUN wget --progress=dot:giga https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz && \
   gunzip GCF_000005845.2_ASM584v2_genomic.fna.gz && \
