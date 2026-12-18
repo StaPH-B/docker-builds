@@ -49,8 +49,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN wget --progress=dot:giga https://github.com/tseemann/any2fasta/archive/refs/tags/v${ANY2FASTA_VER}.tar.gz && \
   tar -xvf v${ANY2FASTA_VER}.tar.gz && \
   rm v${ANY2FASTA_VER}.tar.gz && \
-  cd /any2fasta-${ANY2FASTA_VER} && \
-  chmod +x any2fasta
+  chmod +x /any2fasta-${ANY2FASTA_VER}/any2fasta
 
 # download abricate
 RUN wget --progress=dot:giga https://github.com/tseemann/abricate/archive/v${ABRICATE_VER}.tar.gz && \
@@ -60,7 +59,7 @@ RUN wget --progress=dot:giga https://github.com/tseemann/abricate/archive/v${ABR
 # get mlst
 RUN wget --progress=dot:giga https://github.com/tseemann/mlst/archive/v${MLST_VER}.tar.gz && \
   tar -xzf v${MLST_VER}.tar.gz && \
-  rm -v v${MLST_VER}.tar.gz
+  rm v${MLST_VER}.tar.gz
 
 # download diamond
 RUN wget --progress=dot:giga https://github.com/bbuchfink/diamond/releases/download/v${DIAMOND_VER}/diamond-linux64.tar.gz &&\
@@ -70,20 +69,28 @@ RUN wget --progress=dot:giga https://github.com/bbuchfink/diamond/releases/downl
 # download staphscope
 RUN wget --progress=dot:giga https://github.com/bbeckley-hub/staphscope-typing-tool/archive/refs/tags/v${STAPHSCOPE_VER}.tar.gz && \
   pip install --no-cache-dir --break-system-packages v${STAPHSCOPE_VER}.tar.gz scipy plotly && \
-  rm -f "v${STAPHSCOPE_VER}.tar.gz" 
+  rm v${STAPHSCOPE_VER}.tar.gz 
 
-# Adding databases
-RUN PKG_DIR="$(python3 -c 'import staphscope, pathlib; print(pathlib.Path(staphscope.__file__).resolve().parent)')" && \
+# Adding staphscope-mge-data
+RUN mkdir -p /usr/share/staphscope/modules && \
   wget --progress=dot:giga https://github.com/bbeckley-hub/staphscope-typing-tool/releases/download/v${STAPHSCOPE_VER}/staphscope-mge-data-v${STAPHSCOPE_VER}.zip && \
-  unzip -q staphscope-mge-data-v${STAPHSCOPE_VER}.zip -d /tmp/mge_unpacked; \
-  mkdir -p "${PKG_DIR}/modules/mge_module" && \
-  cp -r /tmp/mge_unpacked/. "${PKG_DIR}/modules/mge_module/" && \
-  rm -rf /tmp/mge_unpacked staphscope-mge-data-v${STAPHSCOPE_VER}.zip && \
+  unzip staphscope-mge-data-v${STAPHSCOPE_VER}.zip && \
+  mv staphscope-mge-data-v${STAPHSCOPE_VER}/mge_module /usr/share/staphscope/modules/. && \
+  rm -rf staphscope-mge-data-v${STAPHSCOPE_VER} && \
+  # check that the python script has the right path
+  ls /usr/share/staphscope/modules/mge_module/MGEFinder.py \
+    /usr/share/staphscope/modules/mge_module/mobileOG-db/beatrix-1-6_v1_all/mobileOG-db-beatrix-1.6.dmnd
+
+# Adding staphscope-sccmec-data
+RUN mkdir -p /usr/share/staphscope/modules && \
   wget --progress=dot:giga https://github.com/bbeckley-hub/staphscope-typing-tool/releases/download/v${STAPHSCOPE_VER}/staphscope-sccmec-data-v${STAPHSCOPE_VER}.zip && \
-  unzip -q staphscope-sccmec-data-v${STAPHSCOPE_VER}.zip -d /tmp/sccmec_unpacked && \
-  mkdir -p "${PKG_DIR}/modules/sccmec_module_cge" && \
-  cp -r /tmp/sccmec_unpacked/. "${PKG_DIR}/modules/sccmec_module_cge/" && \
-  rm -rf /tmp/sccmec_unpacked staphscope-sccmec-data-v${STAPHSCOPE_VER}.zip
+  unzip staphscope-sccmec-data-v${STAPHSCOPE_VER}.zip && \
+  mv staphscope-sccmec-data-v${STAPHSCOPE_VER}/sccmec_module_cge /usr/share/staphscope/modules/. && \
+  rm -rf staphscope-sccmec-data-v${STAPHSCOPE_VER} && \
+  # verify that everything is in the right path
+  ls /usr/share/staphscope/modules/sccmec_module_cge \
+    /usr/share/staphscope/modules/sccmec_module_cge/database \
+    /usr/share/staphscope/modules/sccmec_module_cge/script_dir
 
 # set $PATH
 # set perl locale settings for singularity compatibility
