@@ -5,6 +5,9 @@ ARG DIAMOND_VER="2.1.10"
 ARG ABRICATE_VER="1.4.0"
 ARG ANY2FASTA_VER="0.8.1"
 ARG MLST_VER="2.35.0"
+ARG SNIPPY_VER="4.6.0"
+ARG AGRVATE_VER="1.0.2"
+ARG SEQKIT_VER="2.14.0"
 
 # 'LABEL' instructions tag the image with metadata that might be important to the user
 LABEL base.image="ubuntu:noble"
@@ -61,6 +64,23 @@ RUN wget --progress=dot:giga https://github.com/tseemann/mlst/archive/v${MLST_VE
   tar -xzf v${MLST_VER}.tar.gz && \
   rm v${MLST_VER}.tar.gz
 
+# Adding snippy
+RUN wget --progress=dot:giga https://github.com/tseemann/snippy/archive/v${SNIPPY_VER}.tar.gz && \
+  tar -zxf v${SNIPPY_VER}.tar.gz && \
+  rm v${SNIPPY_VER}.tar.gz
+
+# Adding agrvate
+RUN wget --progress=dot:giga https://github.com/VishnuRaghuram94/AgrVATE/archive/refs/tags/v${AGRVATE_VER}.tar.gz && \
+  tar -xvf v${AGRVATE_VER}.tar.gz && \
+  rm v${AGRVATE_VER}.tar.gz && \
+  chmod +x /AgrVATE-${AGRVATE_VER}/agrvate
+
+# download SEQKIT
+RUN wget --progress=dot:giga https://github.com/shenwei356/seqkit/releases/download/v${SEQKIT_VER}/seqkit_linux_amd64.tar.gz && \
+	tar -xzf seqkit_linux_amd64.tar.gz && \
+	mv seqkit /usr/local/bin/. && \
+	rm seqkit_linux_amd64.tar.gz
+
 # download diamond
 RUN wget --progress=dot:giga https://github.com/bbuchfink/diamond/releases/download/v${DIAMOND_VER}/diamond-linux64.tar.gz &&\
   tar -C /usr/local/bin -xvf diamond-linux64.tar.gz && \
@@ -94,7 +114,14 @@ RUN mkdir -p /usr/share/staphscope/modules && \
 
 # set $PATH
 # set perl locale settings for singularity compatibility
-ENV PATH="/abricate-${ABRICATE_VER}/bin:/any2fasta-${ANY2FASTA_VER}:/mlst-${MLST_VER}/bin:$PATH"\
+ENV PATH="/abricate-${ABRICATE_VER}/bin:\
+/any2fasta-${ANY2FASTA_VER}:\
+/mlst-${MLST_VER}/bin:\
+/snippy-${SNIPPY_VER}/bin:\
+/snippy-${SNIPPY_VER}/binaries/linux:\
+/snippy-${SNIPPY_VER}/binaries/noarch:\
+/AgrVATE-${AGRVATE_VER}:\
+$PATH"\
   LC_ALL=C
 
 # ABRicate databases

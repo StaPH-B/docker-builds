@@ -11,6 +11,9 @@ Additional tools:
 - fastani version 1.33
 - any2fasta version 0.8.1
 - blast version 2.12.0+
+- snippy version 4.6.0
+- agrvate version 1.0.2
+- seqkit version 2.14.0
 
 <details>
 
