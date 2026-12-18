@@ -189,6 +189,7 @@ The licenses of the open-source software that is contained in these Docker image
 | PPanGGOLiN | CeCILL 2.1 | https://github.com/labgem/PPanGGOLiN/blob/master/LICENSE.txt |
 | Primer3 | GNU General Public License v2.0 | https://github.com/primer3-org/primer3/blob/main/LICENSE |
 | Prokka | GNU GPLv3 | https://raw.githubusercontent.com/tseemann/prokka/master/doc/LICENSE.Prokka |
+| pseudoscope | MIT | https://github.com/bbeckley-hub/pseudoscope/blob/main/LICENSE |
 | pyCirclize | MIT | https://github.com/moshi4/pyCirclize/blob/main/LICENSE |
 | PyEuk | Apache 2.0 | https://github.com/veg/pyeuk/blob/master/LICENSE |
 | pyGenomeViz | MIT | https://github.com/moshi4/pyGenomeViz/blob/main/LICENSE |
