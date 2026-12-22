@@ -31,7 +31,7 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 RUN wget --progress=dot:giga https://github.com/smithlabcode/falco/releases/download/v${FALCO_VER}/falco-${FALCO_VER}-Linux.tar.gz && \
     tar -xvf falco-${FALCO_VER}-Linux.tar.gz && \
     cp /falco-${FALCO_VER}-Linux/bin/falco /usr/local/bin/ && \
-    cp -r /falco-${FALCO_VER}-Linux/share/falco/* /usr/local/share/falco/ && \
+    cp -r /falco-${FALCO_VER}-Linux/share/falco/ /usr/local/share/ && \
     rm -rf falco-${FALCO_VER}-Linux.tar.gz /falco-${FALCO_VER}-Linux
 
 ENV LC_ALL=C
