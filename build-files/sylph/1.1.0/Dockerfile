@@ -5,8 +5,8 @@ FROM rust:1.90 AS builder
 
 ARG SYLPH_VER
 
-RUN apt update && \
-    apt install -y cmake && \
+RUN apt-get update && \
+    apt-get install -y cmake && \
     wget --progress=dot:giga https://github.com/bluenote-1577/sylph/archive/refs/tags/v${SYLPH_VER}.tar.gz && \
     tar -xvf v${SYLPH_VER}.tar.gz && \
     cd sylph-${SYLPH_VER} && \
@@ -48,7 +48,7 @@ RUN sylph -h
 
 ARG SYLPH_VER
 
-RUN apt update && apt install -y wget
+RUN apt-get update && apt-get install -y wget
 
 WORKDIR /test
 
