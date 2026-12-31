@@ -5,10 +5,10 @@ Main tool : [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder/src/
 Additional tools:
 
 - cgecore 2.0.1
-- kma 1.3.28
-- python 3.10.12
-- ResFinder database 2.6.0
-- PointFinder database 4.1.1
+- kma 1.6.4
+- python 3.12
+- ResFinder database 2.7.0
+- PointFinder database 4.2.0
 - DisinFinder database 2.0.1
 
 Alternatively available as a webtool here: https://cge.cbs.dtu.dk/services/ResFinder/
